@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback & Reviews - Tripify</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f4f9fc;
+    color: #263238;
+}
+
+nav {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #087f8c;
+}
+
+.logo span {
+    color: #ff8c42;
+}
+
+nav a {
+    text-decoration: none;
+    color: #087f8c;
+    font-weight: 600;
+}
+
+.container {
+    max-width: 900px;
+    width: 90%;
+    margin: 45px auto;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    color: #087f8c;
+    font-size: 32px;
+}
+
+.heading p {
+    color: #667;
+    margin-top: 8px;
+}
+
+.feedback-box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+.feedback-box h2 {
+    color: #087f8c;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5dc;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #087f8c;
+}
+
+.form-group textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 10px 0 20px;
+}
+
+.rating input {
+    display: none;
+}
+
+.rating label {
+    font-size: 35px;
+    color: #ccc;
+    cursor: pointer;
+}
+
+.rating label:hover,
+.rating label:hover ~ label,
+.rating input:checked ~ label {
+    color: #ffb400;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: #087f8c;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #05636d;
+}
+
+#successMessage {
+    margin-top: 15px;
+    color: #168344;
+    font-weight: 600;
+}
+
+.reviews-section {
+    margin-top: 45px;
+}
+
+.reviews-section h2 {
+    color: #087f8c;
+    margin-bottom: 20px;
+}
+
+.review-card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.review-card h3 {
+    color: #087f8c;
+}
+
+.review-stars {
+    color: #ffb400;
+    margin: 8px 0;
+    font-size: 20px;
+}
+
+.review-card p {
+    color: #667;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.no-reviews {
+    color: #667;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+footer {
+    background: #12343b;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 50px;
+}
+
+@media(max-width: 600px) {
+    .heading h1 {
+        font-size: 26px;
+    }
+
+    .feedback-box {
+        padding: 20px;
+    }
+}
+</style></head><body><nav>
+    <div class="logo">Trip<span>ify</span> ✈</div>
+    <a href="index.html">← Back to Home</a>
+</nav><div class="container"><div class="heading">
+    <h1>Feedback & Reviews ⭐</h1>
+    <p>Share your travel experience and help us improve.</p>
+</div>
+
+<div class="feedback-box">
+
+    <h2>Submit Your Feedback</h2>
+
+    <form id="feedbackForm">
+
+        <div class="form-group">
+            <label for="userName">Your Name</label>
+            <input type="text" id="userName"
+                   placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="userEmail">Email Address</label>
+            <input type="email" id="userEmail"
+                   placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="destination">Destination Visited</label>
+            <select id="destination" required>
+                <option value="">Select Destination</option>
+                <option>Goa</option>
+                <option>Manali</option>
+                <option>Jaipur</option>
+                <option>Kerala</option>
+                <option>Ooty</option>
+                <option>Coorg</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Rate Your Experience</label>
+
+            <div class="rating">
+                <input type="radio" id="star5" name="rating" value="5" required>
+                <label for="star5">★</label>
+
+                <input type="radio" id="star4" name="rating" value="4">
+                <label for="star4">★</label>
+
+                <input type="radio" id="star3" name="rating" value="3">
+                <label for="star3">★</label>
+
+                <input type="radio" id="star2" name="rating" value="2">
+                <label for="star2">★</label>
+
+                <input type="radio" id="star1" name="rating" value="1">
+                <label for="star1">★</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="reviewMessage">Your Feedback</label>
+            <textarea id="reviewMessage"
+                      placeholder="Share your experience..."
+                      required></textarea>
+        </div>
+
+        <button type="submit">Submit Feedback</button>
+
+        <p id="successMessage"></p>
+
+    </form>
+
+</div>
+
+<div class="reviews-section">
+    <h2>Customer Reviews</h2>
+    <div id="reviewsList"></div>
+</div>
+
+</div><footer>
+    <p>© 2026 Tripify – Smart Travel Planner</p>
+</footer><script>
+const feedbackForm = document.getElementById("feedbackForm");
+const reviewsList = document.getElementById("reviewsList");
+
+function displayReviews() {
+
+    const reviews = JSON.parse(
+        localStorage.getItem("tripifyReviews") || "[]"
+    );
+
+    reviewsList.innerHTML = "";
+
+    if (reviews.length === 0) {
+        reviewsList.innerHTML =
+            '<p class="no-reviews">No reviews submitted yet.</p>';
+        return;
+    }
+
+    reviews.slice().reverse().forEach(function(review) {
+
+        const card = document.createElement("div");
+        card.className = "review-card";
+
+        const name = document.createElement("h3");
+        name.textContent = review.name;
+
+        const destination = document.createElement("p");
+        destination.textContent = "Destination: " + review.destination;
+
+        const stars = document.createElement("div");
+        stars.className = "review-stars";
+        stars.textContent = "★".repeat(Number(review.rating)) +
+                            "☆".repeat(5 - Number(review.rating));
+
+        const message = document.createElement("p");
+        message.textContent = review.message;
+
+        const date = document.createElement("p");
+        date.textContent = "Date: " + review.date;
+
+        card.append(name, destination, stars, message, date);
+        reviewsList.appendChild(card);
+
+    });
+}
+
+feedbackForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const selectedRating = document.querySelector(
+        'input[name="rating"]:checked'
+    );
+
+    if (!selectedRating) {
+        alert("Please select a star rating.");
+        return;
+    }
+
+    const review = {
+        name: document.getElementById("userName").value.trim(),
+        email: document.getElementById("userEmail").value.trim(),
+        destination: document.getElementById("destination").value,
+        rating: selectedRating.value,
+        message: document.getElementById("reviewMessage").value.trim(),
+        date: new Date().toLocaleDateString()
+    };
+
+    if (!review.name || !review.email ||
+        !review.destination || !review.message) {
+        alert("Please complete all fields.");
+        return;
+    }
+
+    const reviews = JSON.parse(
+        localStorage.getItem("tripifyReviews") || "[]"
+    );
+
+    reviews.push(review);
+
+    localStorage.setItem(
+        "tripifyReviews",
+        JSON.stringify(reviews)
+    );
+
+    document.getElementById("successMessage").textContent =
+        "Thank you! Your feedback has been submitted successfully.";
+
+    feedbackForm.reset();
+
+    displayReviews();
+
+});
+
+displayReviews();
+</script></body>
+</html> 

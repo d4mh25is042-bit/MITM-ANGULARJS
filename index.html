@@ -1,459 +1,661 @@
-<!DOCTYPE html>
-<html lang="en" ng-app="eventApp">
-
+<!DOCTYPE html><html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>College Event Registration System</title>
-
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body ng-controller="eventController">
-
-    <!-- HEADER -->
-    <header>
-        <h1>College Event Registration System</h1>
-        <p>Explore Events | Register | Participate</p>
-    </header>
-
-    <main>
-
-        <!-- LOGIN SECTION -->
-        <section class="container" ng-if="!loggedIn">
-
-            <h2>Welcome</h2>
-            <p>Please select your login type.</p>
-
-            <button ng-click="loginType='student'">
-                Student Login
-            </button>
-
-            <button ng-click="loginType='admin'">
-                Admin Login
-            </button>
-
-            <p class="error">{{loginError}}</p>
-
-            <!-- STUDENT LOGIN FORM -->
-            <form ng-if="loginType==='student'"
-                  ng-submit="studentLogin()">
-
-                <h3>Student Login</h3>
-
-                <label>Student Name</label>
-                <input type="text"
-                       ng-model="student.name"
-                       placeholder="Enter your name"
-                       required>
-
-                <label>USN</label>
-                <input type="text"
-                       ng-model="student.usn"
-                       placeholder="Enter your USN"
-                       required>
-
-                <label>Department</label>
-                <input type="text"
-                       ng-model="student.department"
-                       placeholder="Enter your department"
-                       required>
-
-                <label>Email</label>
-                <input type="email"
-                       ng-model="student.email"
-                       placeholder="Enter your email"
-                       required>
-
-                <button type="submit">Login</button>
-
-            </form>
-
-
-            <!-- ADMIN LOGIN FORM -->
-            <form ng-if="loginType==='admin'"
-                  ng-submit="adminLogin()">
-
-                <h3>Admin Login</h3>
-
-                <label>Username</label>
-                <input type="text"
-                       ng-model="admin.username"
-                       placeholder="Enter username"
-                       required>
-
-                <label>Password</label>
-                <input type="password"
-                       ng-model="admin.password"
-                       placeholder="Enter password"
-                       required>
-
-                <button type="submit">Login</button>
-
-            </form>
-
-        </section>
-
-
-        <!-- DASHBOARD -->
-        <div ng-if="loggedIn">
-
-            <!-- USER PROFILE -->
-            <section class="container">
-
-                <h2>Welcome, {{currentUser.name}}</h2>
-
-                <p><strong>Role:</strong> {{currentUser.role}}</p>
-
-                <div ng-if="currentUser.role==='Student'">
-
-                    <h3>My Profile</h3>
-
-                    <p>Name: {{currentUser.name}}</p>
-                    <p>USN: {{currentUser.usn}}</p>
-                    <p>Department: {{currentUser.department}}</p>
-                    <p>Email: {{currentUser.email}}</p>
-
-                </div>
-
-                <button ng-click="logout()">Logout</button>
-
-            </section>
-
-
-            <!-- UPCOMING EVENTS -->
-            <section class="container">
-
-                <h2>Upcoming Events</h2>
-
-                <div class="event-card"
-                     ng-repeat="event in events">
-
-                    <h3>{{event.name}}</h3>
-
-                    <p>{{event.description}}</p>
-
-                    <p>
-                        <strong>Date:</strong>
-                        {{event.date}}
-                    </p>
-
-                    <p>
-                        <strong>Venue:</strong>
-                        {{event.venue}}
-                    </p>
-
-                    <button ng-if="currentUser.role==='Student'"
-                            ng-click="selectEvent(event)">
-
-                        Register for Event
-
-                    </button>
-
-                </div>
-
-            </section>
-
-
-            <!-- STUDENT EVENT REGISTRATION -->
-            <section class="container"
-                     id="registration"
-                     ng-if="currentUser.role==='Student'">
-
-                <h2>Event Registration</h2>
-
-                <form ng-submit="registerStudent()">
-
-                    <label>Student Name</label>
-                    <input type="text"
-                           ng-model="registration.name"
-                           readonly>
-
-                    <label>USN</label>
-                    <input type="text"
-                           ng-model="registration.usn"
-                           readonly>
-
-                    <label>Department</label>
-                    <input type="text"
-                           ng-model="registration.department"
-                           readonly>
-
-                    <label>Email</label>
-                    <input type="email"
-                           ng-model="registration.email"
-                           readonly>
-
-                    <label>Select Event</label>
-
-                    <select ng-model="registration.event"
-                            ng-options="event.name as event.name for event in events"
-                            required>
-
-                        <option value="">Select an event</option>
-
-                    </select>
-
-                    <button type="submit">
-                        Submit Registration
-                    </button>
-
-                </form>
-
-                <p>{{registrationMessage}}</p>
-
-            </section>
-
-
-            <!-- MY REGISTRATIONS -->
-            <section class="container"
-                     ng-if="currentUser.role==='Student'">
-
-                <h2>My Registrations</h2>
-
-                <table>
-
-                    <thead>
-                        <tr>
-                            <th>Event Name</th>
-                            <th>Registration Date</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr ng-repeat="reg in registrations"
-                            ng-if="reg.usn===currentUser.usn">
-
-                            <td>{{reg.event}}</td>
-                            <td>{{reg.date}}</td>
-                            <td>{{reg.status}}</td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </section>
-
-
-            <!-- STUDENT FEEDBACK -->
-            <section class="container"
-                     ng-if="currentUser.role==='Student'">
-
-                <h2>Submit Feedback</h2>
-
-                <form ng-submit="submitFeedback()">
-
-                    <label>Your Feedback</label>
-
-                    <textarea ng-model="feedback.message"
-                              placeholder="Write your feedback here..."
-                              required>
-                    </textarea>
-
-                    <button type="submit">
-                        Submit Feedback
-                    </button>
-
-                </form>
-
-                <p>{{feedbackMessage}}</p>
-
-            </section>
-
-
-            <!-- ADMIN DASHBOARD -->
-            <div ng-if="currentUser.role==='Admin'">
-
-                <section class="container">
-
-                    <h2>Admin Dashboard</h2>
-
-                    <div class="dashboard-card">
-
-                        <h3>Total Events</h3>
-                        <p>{{events.length}}</p>
-
-                    </div>
-
-                    <div class="dashboard-card">
-
-                        <h3>Total Registrations</h3>
-                        <p>{{registrations.length}}</p>
-
-                    </div>
-
-                    <div class="dashboard-card">
-
-                        <h3>Total Feedback</h3>
-                        <p>{{feedbacks.length}}</p>
-
-                    </div>
-
-                </section>
-
-
-                <!-- ADD NEW EVENT -->
-                <section class="container">
-
-                    <h2>Add New Event</h2>
-
-                    <form ng-submit="addEvent()">
-
-                        <label>Event Name</label>
-
-                        <input type="text"
-                               ng-model="newEvent.name"
-                               placeholder="Enter event name"
-                               required>
-
-                        <label>Event Date</label>
-
-                        <input type="date"
-                               ng-model="newEvent.date"
-                               required>
-
-                        <label>Venue</label>
-
-                        <input type="text"
-                               ng-model="newEvent.venue"
-                               placeholder="Enter venue"
-                               required>
-
-                        <label>Description</label>
-
-                        <textarea ng-model="newEvent.description"
-                                  placeholder="Enter event description"
-                                  required>
-                        </textarea>
-
-                        <button type="submit">
-                            Add Event
-                        </button>
-
-                    </form>
-
-                    <p>{{eventMessage}}</p>
-
-                </section>
-
-
-                <!-- MANAGE EVENTS -->
-                <section class="container">
-
-                    <h2>Manage Events</h2>
-
-                    <div class="event-card"
-                         ng-repeat="event in events">
-
-                        <h3>{{event.name}}</h3>
-
-                        <p>Date: {{event.date}}</p>
-
-                        <p>Venue: {{event.venue}}</p>
-
-                        <button ng-click="deleteEvent($index)">
-                            Delete Event
-                        </button>
-
-                    </div>
-
-                </section>
-
-
-                <!-- REGISTERED STUDENTS -->
-                <section class="container">
-
-                    <h2>Registered Students</h2>
-
-                    <table>
-
-                        <thead>
-                            <tr>
-                                <th>Student Name</th>
-                                <th>USN</th>
-                                <th>Department</th>
-                                <th>Email</th>
-                                <th>Event</th>
-                                <th>Date</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            <tr ng-repeat="reg in registrations">
-
-                                <td>{{reg.name}}</td>
-                                <td>{{reg.usn}}</td>
-                                <td>{{reg.department}}</td>
-                                <td>{{reg.email}}</td>
-                                <td>{{reg.event}}</td>
-                                <td>{{reg.date}}</td>
-                                <td>{{reg.status}}</td>
-
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </section>
-
-
-                <!-- STUDENT FEEDBACK -->
-                <section class="container">
-
-                    <h2>Student Feedback</h2>
-
-                    <div ng-repeat="item in feedbacks"
-                         class="event-card">
-
-                        <h3>{{item.name}}</h3>
-
-                        <p>USN: {{item.usn}}</p>
-
-                        <p>{{item.message}}</p>
-
-                        <p>Date: {{item.date}}</p>
-
-                    </div>
-
-                </section>
-
-            </div>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tripify - Smart Travel Planner</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f7fbff;
+    color: #263238;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 7%;
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #087f8c;
+}
+
+.logo span {
+    color: #ff8c42;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #263238;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #087f8c;
+}
+
+.nav-links .nav-button {
+    background: #087f8c;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 20px;
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85");
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 28px;
+}
+
+.primary-button {
+    display: inline-block;
+    background: #ff8c42;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: #f47725;
+}
+
+section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    color: #087f8c;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #667;
+}
+
+/* TRIP PLANNER */
+
+.planner {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 1000px;
+    margin: auto;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5dc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #087f8c;
+}
+
+.planner-button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 14px;
+    background: #087f8c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.planner-button:hover {
+    background: #05636d;
+}
+
+#result {
+    margin-top: 25px;
+}
+
+.result-card {
+    background: #e9f8f8;
+    border-left: 5px solid #087f8c;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.result-card h3 {
+    color: #087f8c;
+    margin-bottom: 12px;
+}
+
+.result-card p {
+    margin: 7px 0;
+}
+
+/* PAYMENT */
+
+#paymentSection {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    background: #fff8ef;
+    border: 1px solid #ffd9b5;
+    border-radius: 12px;
+}
+
+#paymentSection h3 {
+    color: #d86d20;
+    margin-bottom: 15px;
+}
+
+#paymentSection p {
+    margin: 9px 0;
+}
+
+.payment-options {
+    margin: 18px 0;
+}
+
+.payment-options label {
+    display: block;
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+.payment-button {
+    background: #ff8c42;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.payment-button:hover {
+    background: #e8752e;
+}
+
+#paymentMessage {
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+/* DESTINATIONS */
+
+.destination-grid,
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.destination-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.destination-card:hover {
+    transform: translateY(-7px);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.destination-card h3 {
+    padding: 15px 15px 5px;
+    color: #087f8c;
+}
+
+.destination-card p {
+    padding: 0 15px 18px;
+    color: #667;
+    font-size: 14px;
+}
+
+/* FEATURES */
+
+.features {
+    background: #eaf7f8;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px 18px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.feature-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.feature-card h3 {
+    color: #087f8c;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    font-size: 14px;
+    color: #667;
+}
+
+/* ABOUT */
+
+.about-box {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    line-height: 1.9;
+    color: #59666d;
+}
+
+/* FOOTER */
+
+footer {
+    background: #12343b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 900px) {
+    .destination-grid,
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+}
+
+@media(max-width: 600px) {
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero {
+        min-height: 450px;
+    }
+
+    .form-grid,
+    .destination-grid,
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+
+    .planner {
+        padding: 20px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+}
+</style></head><body><!-- NAVIGATION BAR --><nav>
+    <div class="logo">Trip<span>ify</span> ✈</div><div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+    <a href="#planner">Plan Trip</a>
+    <a href="mybookings.html">My Bookings</a>
+    <a href="contact.html">Contact</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="admin.html">Admin</a>
+</div>
+
+</nav><!-- HERO SECTION --><header class="hero" id="home">
+    <div class="hero-content">
+        <h1>Explore The World With Tripify</h1>    <p>
+        Discover amazing destinations, plan your journey,
+        manage your budget and create unforgettable travel memories.
+    </p>
+
+    <a href="#planner" class="primary-button">Plan Your Trip</a>
+</div>
+
+</header><!-- TRIP PLANNER --><section id="planner"><div class="section-title">
+    <h2>Plan Your Dream Trip</h2>
+    <p>Enter your travel details and generate your trip plan.</p>
+</div>
+
+<div class="planner">
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label for="startLocation">Starting Location</label>
+            <input type="text" id="startLocation"
+                   placeholder="Example: Mysore">
+        </div>
+
+        <div class="form-group">
+            <label for="destination">Destination</label>
+            <select id="destination">
+                <option value="">Select Destination</option>
+                <option value="Goa">Goa</option>
+                <option value="Manali">Manali</option>
+                <option value="Jaipur">Jaipur</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Ooty">Ooty</option>
+                <option value="Coorg">Coorg</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="travelDate">Travel Date</label>
+            <input type="date" id="travelDate">
+        </div>
+
+        <div class="form-group">
+            <label for="days">Number of Days</label>
+            <input type="number" id="days"
+                   min="1" placeholder="Example: 3">
+        </div>
+
+        <div class="form-group">
+            <label for="budget">Total Budget (₹)</label>
+            <input type="number" id="budget"
+                   min="1" placeholder="Example: 10000">
+        </div>
+
+        <div class="form-group">
+            <label for="preference">Travel Preference</label>
+            <select id="preference">
+                <option value="">Select Preference</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Nature">Nature</option>
+                <option value="Historical">Historical Places</option>
+                <option value="Family">Family Trip</option>
+                <option value="Relaxation">Relaxation</option>
+            </select>
+        </div>
+
+        <!-- NEW BUS TYPE FIELD -->
+
+        <div class="form-group">
+            <label for="busType">Select Bus Type</label>
+
+            <select id="busType">
+                <option value="">Select Bus Type</option>
+                <option value="Normal Bus">Normal Bus</option>
+                <option value="AC Bus">AC Bus</option>
+                <option value="AC Sleeper">AC Sleeper</option>
+                <option value="AC Sleeper + Food">AC Sleeper + Food</option>
+                <option value="Luxury Bus">Luxury Bus</option>
+            </select>
+        </div>
+
+    </div>
+
+    <button class="planner-button" onclick="planTrip()">
+        Generate My Trip ✈
+    </button>
+
+    <div id="result"></div>
+
+    <!-- PAYMENT SECTION -->
+
+    <div id="paymentSection">
+
+        <h3>Booking Summary & Demo Payment</h3>
+
+        <p>
+            <strong>Destination:</strong>
+            <span id="paymentDestination"></span>
+        </p>
+
+        <p>
+            <strong>Travel Date:</strong>
+            <span id="paymentDate"></span>
+        </p>
+
+        <p>
+            <strong>Duration:</strong>
+            <span id="paymentDays"></span> days
+        </p>
+
+        <p>
+            <strong>Total Budget:</strong>
+            ₹<span id="paymentBudget"></span>
+        </p>
+
+        <p>
+            <strong>Selected Bus:</strong>
+            <span id="paymentBusType"></span>
+        </p>
+
+        <div class="payment-options">
+
+            <h4>Select Demo Payment Method:</h4>
+
+            <label>
+                <input type="radio" name="payment" value="UPI">
+                UPI (Demo)
+            </label>
+
+            <label>
+                <input type="radio" name="payment" value="Debit Card">
+                Debit Card (Demo)
+            </label>
+
+            <label>
+                <input type="radio" name="payment" value="Credit Card">
+                Credit Card (Demo)
+            </label>
+
+            <label>
+                <input type="radio" name="payment" value="Cash">
+                Pay at Destination (Demo)
+            </label>
 
         </div>
 
-    </main>
+        <button class="payment-button" onclick="confirmBooking()">
+            Confirm Booking
+        </button>
 
+        <p id="paymentMessage"></p>
 
-    <!-- FOOTER -->
-    <footer>
-
-        <p>
-            College Event Registration System
+        <p style="font-size:12px; color:#777; margin-top:12px;">
+            Academic project demonstration only.
+            No real payment is processed.
         </p>
 
-        <p>Mini Project</p>
+    </div>
 
-    </footer>
+</div>
 
+</section><!-- DESTINATIONS --><section id="destinations"><div class="section-title">
+    <h2>Popular Destinations</h2>
+    <p>Explore beautiful places for your next adventure.</p>
+</div>
 
-    <!-- ANGULARJS LIBRARY -->
-    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<div class="destination-grid">
 
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=700&q=80"
+             alt="Goa beach">
+        <h3>Goa</h3>
+        <p>Enjoy beautiful beaches and amazing sunsets.</p>
+    </div>
 
-    <!-- SUPABASE LIBRARY -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=700&q=80"
+             alt="Manali mountains">
+        <h3>Manali</h3>
+        <p>Experience mountains, snow and adventure.</p>
+    </div>
 
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=700&q=80"
+             alt="Jaipur palace">
+        <h3>Jaipur</h3>
+        <p>Discover royal palaces and historical places.</p>
+    </div>
 
-    <!-- APPLICATION JAVASCRIPT -->
-    <script src="app.js"></script>
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=700&q=80"
+             alt="Kerala nature">
+        <h3>Kerala</h3>
+        <p>Explore green landscapes and peaceful backwaters.</p>
+    </div>
 
-</body>
-</html>  
+</div>
+
+</section><!-- FEATURES --><section class="features" id="features"><div class="section-title">
+    <h2>Our Features</h2>
+    <p>Smart tools to make travel planning easier.</p>
+</div>
+
+<div class="feature-grid">
+
+    <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>Smart Trip Planner</h3>
+        <p>Generate a travel plan using your selected details.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Budget Planning</h3>
+        <p>Enter your budget and organise your travel expenses.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">🌍</div>
+        <h3>Destination Guide</h3>
+        <p>Explore popular destinations and travel ideas.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">📅</div>
+        <h3>Smart Scheduling</h3>
+        <p>Choose your travel date and trip duration.</p>
+    </div>
+
+</div>
+
+</section><!-- ABOUT --><section id="about"><div class="section-title">
+    <h2>About Tripify</h2>
+</div>
+
+<div class="about-box">
+
+    <p>
+        Tripify is a Smart Travel Planner website designed to make
+        travel planning simple and convenient. Users can enter their
+        starting location, destination, travel date, duration, budget,
+        travel preference and bus type to generate a trip summary.
+    </p>
+
+    <p>
+        The website also provides destination information, demo booking
+        functionality, bus selection, contact and feedback pages,
+        and a booking management page.
+    </p>
+
+</div>
+
+</section><!-- FOOTER --><footer>
+    <p>© 2026 Tripify – Smart Travel Planner</p>
+    <p>Explore More • Travel Smart • Make Memories</p>
+</footer><script src="script.js"></script></body>
+</html> 
