@@ -1,8 +1,13 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact Us - Tripify</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style>
+<title>Contact Us - Tripify</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
 * {
     margin: 0;
     padding: 0;
@@ -140,10 +145,14 @@ button:hover {
     background: #e8752e;
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 #message {
     margin-top: 15px;
     font-weight: 600;
-    color: #087f8c;
 }
 
 footer {
@@ -168,83 +177,146 @@ footer {
         padding: 25px;
     }
 }
-</style></head><body><nav>
+</style>
+</head>
+
+<body>
+
+<nav>
     <div class="logo">Trip<span>ify</span> ✈</div>
     <a href="index.html">← Back to Home</a>
-</nav><div class="container"><div class="heading">
-    <h1>Contact Us 📩</h1>
-    <p>Have questions? Send us a message.</p>
-</div>
+</nav>
 
-<div class="contact-box">
+<div class="container">
 
-    <div class="contact-info">
-        <h2>Get In Touch</h2>
-
-        <p>🌍 Tripify – Smart Travel Planner</p>
-
-        <p>📧 Email: support@tripify.example</p>
-
-        <p>📞 Phone: +91 00000 00000</p>
-
-        <p>
-            We are happy to help you with your travel
-            planning questions and suggestions.
-        </p>
+    <div class="heading">
+        <h1>Contact Us 📩</h1>
+        <p>Have questions? Send us a message.</p>
     </div>
 
-    <div class="contact-form">
+    <div class="contact-box">
 
-        <h2>Send a Message</h2>
+        <div class="contact-info">
+            <h2>Get In Touch</h2>
 
-        <form id="contactForm">
+            <p>🌍 Tripify – Smart Travel Planner</p>
+            <p>📧 Email: support@tripify.example</p>
+            <p>📞 Phone: +91 00000 00000</p>
 
-            <div class="form-group">
-                <label for="name">Your Name</label>
-                <input type="text" id="name"
-                       placeholder="Enter your name" required>
-            </div>
+            <p>
+                We are happy to help you with your travel
+                planning questions and suggestions.
+            </p>
+        </div>
 
-            <div class="form-group">
-                <label for="email">Email Address</label>
-                <input type="email" id="email"
-                       placeholder="Enter your email" required>
-            </div>
+        <div class="contact-form">
 
-            <div class="form-group">
-                <label for="subject">Subject</label>
-                <input type="text" id="subject"
-                       placeholder="Enter subject" required>
-            </div>
+            <h2>Send a Message</h2>
 
-            <div class="form-group">
-                <label for="userMessage">Your Message</label>
-                <textarea id="userMessage"
-                          placeholder="Write your message..."
-                          required></textarea>
-            </div>
+            <form id="contactForm">
 
-            <button type="submit">Send Message</button>
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name"
+                           placeholder="Enter your name" required>
+                </div>
 
-            <p id="message"></p>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                           placeholder="Enter your email" required>
+                </div>
 
-        </form>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject"
+                           placeholder="Enter subject" required>
+                </div>
 
+                <div class="form-group">
+                    <label for="userMessage">Your Message</label>
+                    <textarea id="userMessage"
+                              placeholder="Write your message..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" id="submitButton">
+                    Send Message
+                </button>
+
+                <p id="message" role="status"></p>
+
+            </form>
+
+        </div>
     </div>
-
 </div>
 
-</div><footer>
+<footer>
     <p>© 2026 Tripify – Smart Travel Planner</p>
-</footer><script>
-document.getElementById("contactForm").addEventListener("submit", function(event) {
+</footer>
+
+<!-- Supabase connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+const contactForm = document.getElementById("contactForm");
+const messageBox = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
+
+contactForm.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    document.getElementById("message").textContent =
-        "Thank you! Your message has been received in this demo.";
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+    messageBox.textContent = "";
 
-    this.reset();
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("userMessage").value.trim();
+
+    try {
+
+        const { error } = await supabaseClient
+            .from("contact_messages")
+            .insert([{
+                name: name,
+                email: email,
+                subject: subject,
+                message: message
+            }]);
+
+        if (error) {
+            throw error;
+        }
+
+        messageBox.textContent =
+            "Thank you! Your message has been submitted successfully.";
+
+        messageBox.style.color = "green";
+
+        contactForm.reset();
+
+    } catch (error) {
+
+        console.error("Contact form error:", error);
+
+        messageBox.textContent =
+            "Unable to submit your message. Please try again.";
+
+        messageBox.style.color = "red";
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Send Message";
+
+    }
 });
-</script></body>
+</script>
+
+</body>
 </html> 

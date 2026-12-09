@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tripify - Login</title><style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #2193b0, #6dd5ed);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-container {
+        background: white;
+        width: 90%;
+        max-width: 400px;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    h1 {
+        color: #2193b0;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 7px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 12px;
+        background: #2193b0;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background: #176b83;
+    }
+
+    .switch {
+        margin-top: 20px;
+        font-size: 14px;
+    }
+
+    .switch a {
+        color: #2193b0;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    #message {
+        margin-top: 15px;
+        font-size: 14px;
+    }
+</style>
+
+</head><body><div class="login-container">
+
+    <h1>✈ Tripify</h1>
+    <h2 id="formTitle">Login</h2>
+
+    <form id="authForm">
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Full Name"
+            style="display:none;"
+        >
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Email Address"
+            required
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password (minimum 6 characters)"
+            minlength="6"
+            required
+        >
+
+        <button type="submit" id="submitButton">
+            Login
+        </button>
+
+    </form>
+
+    <p class="switch">
+        <span id="switchText">Don't have an account?</span>
+        <a id="switchLink">Sign Up</a>
+    </p>
+
+    <p id="message"></p>
+
+    <p>
+        <a href="index.html">Back to Home</a>
+    </p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="login.js"></script>
+
+</body> 
+</html> 

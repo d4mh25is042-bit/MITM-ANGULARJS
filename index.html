@@ -126,8 +126,6 @@ section {
     color: #667;
 }
 
-/* TRIP PLANNER */
-
 .planner {
     background: white;
     border-radius: 15px;
@@ -201,8 +199,6 @@ section {
     margin: 7px 0;
 }
 
-/* PAYMENT */
-
 #paymentSection {
     display: none;
     margin-top: 25px;
@@ -250,8 +246,6 @@ section {
     font-weight: 600;
 }
 
-/* DESTINATIONS */
-
 .destination-grid,
 .feature-grid {
     display: grid;
@@ -288,8 +282,6 @@ section {
     font-size: 14px;
 }
 
-/* FEATURES */
-
 .features {
     background: #eaf7f8;
 }
@@ -317,8 +309,6 @@ section {
     color: #667;
 }
 
-/* ABOUT */
-
 .about-box {
     max-width: 850px;
     margin: auto;
@@ -326,8 +316,6 @@ section {
     line-height: 1.9;
     color: #59666d;
 }
-
-/* FOOTER */
 
 footer {
     background: #12343b;
@@ -339,8 +327,6 @@ footer {
 footer p {
     font-size: 14px;
 }
-
-/* MOBILE RESPONSIVE */
 
 @media(max-width: 900px) {
     .destination-grid,
@@ -386,7 +372,7 @@ footer p {
         font-size: 12px;
     }
 }
-</style></head><body><!-- NAVIGATION BAR --><nav>
+</style></head><body><nav>
     <div class="logo">Trip<span>ify</span> ✈</div><div class="nav-links">
     <a href="#home">Home</a>
     <a href="#destinations">Destinations</a>
@@ -399,17 +385,16 @@ footer p {
     <a href="admin.html">Admin</a>
 </div>
 
-</nav><!-- HERO SECTION --><header class="hero" id="home">
+</nav><header class="hero" id="home">
     <div class="hero-content">
-        <h1>Explore The World With Tripify</h1>    <p>
-        Discover amazing destinations, plan your journey,
-        manage your budget and create unforgettable travel memories.
-    </p>
-
-    <a href="#planner" class="primary-button">Plan Your Trip</a>
-</div>
-
-</header><!-- TRIP PLANNER --><section id="planner"><div class="section-title">
+        <h1>Explore The World With Tripify</h1>
+        <p>
+            Discover amazing destinations, plan your journey,
+            manage your budget and create unforgettable travel memories.
+        </p>
+        <a href="#planner" class="primary-button">Plan Your Trip</a>
+    </div>
+</header><section id="planner"><div class="section-title">
     <h2>Plan Your Dream Trip</h2>
     <p>Enter your travel details and generate your trip plan.</p>
 </div>
@@ -420,8 +405,7 @@ footer p {
 
         <div class="form-group">
             <label for="startLocation">Starting Location</label>
-            <input type="text" id="startLocation"
-                   placeholder="Example: Mysore">
+            <input type="text" id="startLocation" placeholder="Example: Mysore">
         </div>
 
         <div class="form-group">
@@ -446,14 +430,12 @@ footer p {
 
         <div class="form-group">
             <label for="days">Number of Days</label>
-            <input type="number" id="days"
-                   min="1" placeholder="Example: 3">
+            <input type="number" id="days" min="1" placeholder="Example: 3">
         </div>
 
         <div class="form-group">
             <label for="budget">Total Budget (₹)</label>
-            <input type="number" id="budget"
-                   min="1" placeholder="Example: 10000">
+            <input type="number" id="budget" min="1" placeholder="Example: 10000">
         </div>
 
         <div class="form-group">
@@ -468,11 +450,8 @@ footer p {
             </select>
         </div>
 
-        <!-- NEW BUS TYPE FIELD -->
-
         <div class="form-group">
             <label for="busType">Select Bus Type</label>
-
             <select id="busType">
                 <option value="">Select Bus Type</option>
                 <option value="Normal Bus">Normal Bus</option>
@@ -491,39 +470,31 @@ footer p {
 
     <div id="result"></div>
 
-    <!-- PAYMENT SECTION -->
-
     <div id="paymentSection">
 
         <h3>Booking Summary & Demo Payment</h3>
 
-        <p>
-            <strong>Destination:</strong>
+        <p><strong>Destination:</strong>
             <span id="paymentDestination"></span>
         </p>
 
-        <p>
-            <strong>Travel Date:</strong>
+        <p><strong>Travel Date:</strong>
             <span id="paymentDate"></span>
         </p>
 
-        <p>
-            <strong>Duration:</strong>
+        <p><strong>Duration:</strong>
             <span id="paymentDays"></span> days
         </p>
 
-        <p>
-            <strong>Total Budget:</strong>
+        <p><strong>Total Budget:</strong>
             ₹<span id="paymentBudget"></span>
         </p>
 
-        <p>
-            <strong>Selected Bus:</strong>
+        <p><strong>Selected Bus:</strong>
             <span id="paymentBusType"></span>
         </p>
 
         <div class="payment-options">
-
             <h4>Select Demo Payment Method:</h4>
 
             <label>
@@ -545,7 +516,6 @@ footer p {
                 <input type="radio" name="payment" value="Cash">
                 Pay at Destination (Demo)
             </label>
-
         </div>
 
         <button class="payment-button" onclick="confirmBooking()">
@@ -560,10 +530,9 @@ footer p {
         </p>
 
     </div>
-
 </div>
 
-</section><!-- DESTINATIONS --><section id="destinations"><div class="section-title">
+</section><section id="destinations"><div class="section-title">
     <h2>Popular Destinations</h2>
     <p>Explore beautiful places for your next adventure.</p>
 </div>
@@ -571,36 +540,32 @@ footer p {
 <div class="destination-grid">
 
     <div class="destination-card">
-        <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=700&q=80"
-             alt="Goa beach">
+        <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=700&q=80" alt="Goa beach">
         <h3>Goa</h3>
         <p>Enjoy beautiful beaches and amazing sunsets.</p>
     </div>
 
     <div class="destination-card">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=700&q=80"
-             alt="Manali mountains">
+        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=700&q=80" alt="Manali mountains">
         <h3>Manali</h3>
         <p>Experience mountains, snow and adventure.</p>
     </div>
 
     <div class="destination-card">
-        <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=700&q=80"
-             alt="Jaipur palace">
+        <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=700&q=80" alt="Jaipur palace">
         <h3>Jaipur</h3>
         <p>Discover royal palaces and historical places.</p>
     </div>
 
     <div class="destination-card">
-        <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=700&q=80"
-             alt="Kerala nature">
+        <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=700&q=80" alt="Kerala nature">
         <h3>Kerala</h3>
         <p>Explore green landscapes and peaceful backwaters.</p>
     </div>
 
 </div>
 
-</section><!-- FEATURES --><section class="features" id="features"><div class="section-title">
+</section><section class="features" id="features"><div class="section-title">
     <h2>Our Features</h2>
     <p>Smart tools to make travel planning easier.</p>
 </div>
@@ -633,12 +598,11 @@ footer p {
 
 </div>
 
-</section><!-- ABOUT --><section id="about"><div class="section-title">
+</section><section id="about"><div class="section-title">
     <h2>About Tripify</h2>
 </div>
 
 <div class="about-box">
-
     <p>
         Tripify is a Smart Travel Planner website designed to make
         travel planning simple and convenient. Users can enter their
@@ -651,11 +615,10 @@ footer p {
         functionality, bus selection, contact and feedback pages,
         and a booking management page.
     </p>
-
 </div>
 
-</section><!-- FOOTER --><footer>
+</section><footer>
     <p>© 2026 Tripify – Smart Travel Planner</p>
     <p>Explore More • Travel Smart • Make Memories</p>
-</footer><script src="script.js"></script></body>
-</html> 
+</footer><!-- SUPABASE LIBRARY --><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><!-- SUPABASE CONFIGURATION --><script src="supabase.js"></script><!-- MAIN PROJECT JAVASCRIPT --><script src="script.js"></script></body>
+</html>  
